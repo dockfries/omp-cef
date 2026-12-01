@@ -15,11 +15,11 @@ jobs:
       VCPKG_ROOT: ${{ github.workspace }}\vcpkg
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { submodules: recursive }
 
       - name: Cache vcpkg (archives + installed)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         id: cache-vcpkg
         with:
           path: |
@@ -113,7 +113,7 @@ jobs:
         run: Compress-Archive -Path package/* -DestinationPath client-files-v${{ inputs.version }}.zip -Force
 
       - name: Upload Client Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: client-files-v${{ inputs.version }}
           path: client-files-v${{ inputs.version }}.zip
@@ -123,16 +123,7 @@ jobs:
         run: Compress-Archive -Path symbols/* -DestinationPath client-symbols-v${{ inputs.version }}.zip -Force
 
       - name: Upload Client Symbols
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: client-symbols-v${{ inputs.version }}
           path: client-symbols-v${{ inputs.version }}.zip
-
-      - name: Upload Individual Files
-        uses: actions/upload-artifact@v4
-        with:
-          name: individual-files-v${{ inputs.version }}
-          path: |
-            package/cef/client.dll
-            package/cef/renderer.exe
-            package/cef.asi
