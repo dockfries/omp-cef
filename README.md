@@ -12,6 +12,8 @@ Client/server CEF plugin for **open.mp** and **SA-MP**.
 
 `omp-cef` embeds Chromium Embedded Framework into GTA San Andreas Multiplayer clients and allows servers to create browser-based UI in several rendering modes: Overlay2D, World2D and WorldObject3D.
 
+This repository is a fork of [aurora-mp/omp-cef](https://github.com/aurora-mp/omp-cef), with additional client-side improvements and support for all seven SA-MP 0.3.7 client builds.
+
 ## Features
 
 - Off-screen CEF rendering inside GTA SA
@@ -37,7 +39,10 @@ https://github.com/aurora-mp/omp-cef/wiki
 ## Supported clients
 
 - SA-MP 0.3.7-R1
+- SA-MP 0.3.7-R2
+- SA-MP 0.3.7-R3
 - SA-MP 0.3.7-R3-1
+- SA-MP 0.3.7-R4
 - SA-MP 0.3.7-R5-1
 - SA-MP 0.3.DL-R1
 

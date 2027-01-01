@@ -20,10 +20,16 @@ namespace
     {
         switch (version)
         {
-            case SampVersion::V037:
+            case SampVersion::V037R1:
                 return { 0x6AD30, 0x6AA10, 0x6A320 };
+            case SampVersion::V037R2:
+                return { 0x6ADE0, 0x6AAC0, 0x6A3E0 };
             case SampVersion::V037R3:
                 return { 0x6EC80, 0x6E960, 0x6E270 };
+            case SampVersion::V037R3_1:
+                return { 0x6EC80, 0x6E960, 0x6E270 };
+            case SampVersion::V037R4:
+                return { 0x6F3A0, 0x6F080, 0x6E9A0 };
             case SampVersion::V037R5:
                 return { 0x6F3D0, 0x6F0B0, 0x6E9E0 };
             case SampVersion::V03DLR1:

@@ -1,8 +1,6 @@
 #include "samp_version_manager.hpp"
 #include "system/logger.hpp"
 
-#include <vector>
-
 namespace
 {
     struct KnownSampBuild
@@ -13,8 +11,12 @@ namespace
     };
 
     constexpr KnownSampBuild kKnownSampBuilds[] = {
-        { 0x5542F47A, 0x330000, SampVersion::V037 },
-        { 0x5C0B4243, 0x27E000, SampVersion::V037R3 },
+        { 0x5542F47A, 0x330000, SampVersion::V037R1 },
+        { 0x59C30C94, 0x335000, SampVersion::V037R2 },
+        // R3 and R3-1 both report file version 0.3.7.2; keep their PE signatures distinct.
+        { 0x5C08E5BC, 0x27E000, SampVersion::V037R3 },
+        { 0x5C0B4243, 0x27E000, SampVersion::V037R3_1 },
+        { 0x5DD606CD, 0x27E000, SampVersion::V037R4 },
         { 0x6372C39E, 0x27E000, SampVersion::V037R5 },
         { 0x5A6A3130, 0x2BE000, SampVersion::V03DLR1 },
     };
@@ -58,67 +60,13 @@ bool SampVersionManager::Initialize()
     DWORD timestamp = 0;
     DWORD sizeOfImage = 0;
     _version = DetectByPeHeader(_sampModule, timestamp, sizeOfImage);
-    if (_version != SampVersion::Unknown)
+    if (_version == SampVersion::Unknown)
     {
-        LOG_INFO("Detected SA-MP version : {} (PE signature)", GetVersionString());
-        return true;
-    }
-
-    LOG_DEBUG("SA:MP PE signature not recognized (timestamp=0x{:08X}, size=0x{:X}), falling back to version info.", timestamp, sizeOfImage);
-
-    wchar_t path[MAX_PATH]{};
-    if (GetModuleFileNameW(_sampModule, path, MAX_PATH) == 0)
-    {
-        LOG_ERROR("Failed to retrieve samp.dll path.");
-        _version = SampVersion::Unknown;
+        LOG_ERROR("Unsupported SA-MP client (timestamp=0x{:08X}, size=0x{:X}).", timestamp, sizeOfImage);
         return false;
     }
 
-    DWORD dummy = 0;
-    DWORD size = GetFileVersionInfoSizeW(path, &dummy);
-    if (size == 0)
-    {
-        LOG_ERROR("Failed to retrieve file version info size.");
-        _version = SampVersion::Unknown;
-        return false;
-    }
-
-    std::vector<BYTE> buffer(size);
-    if (!GetFileVersionInfoW(path, 0, size, buffer.data()))
-    {
-        LOG_ERROR("Failed to read file version info.");
-        _version = SampVersion::Unknown;
-        return false;
-    }
-
-    VS_FIXEDFILEINFO* fileInfo = nullptr;
-    UINT len = 0;
-    if (!VerQueryValueW(buffer.data(), L"\\", reinterpret_cast<LPVOID*>(&fileInfo), &len))
-    {
-        LOG_ERROR("Failed to query version info.");
-        _version = SampVersion::Unknown;
-        return false;
-    }
-
-    const int major    = (fileInfo->dwFileVersionMS >> 16) & 0xFFFF;
-    const int minor    = (fileInfo->dwFileVersionMS >>  0) & 0xFFFF;
-    const int build    = (fileInfo->dwFileVersionLS >> 16) & 0xFFFF;
-    const int revision = (fileInfo->dwFileVersionLS >>  0) & 0xFFFF;
-
-    LOG_DEBUG("SA:MP version detected : {}.{}.{}.{}", major, minor, build, revision);
-
-    if      (major == 0 && minor == 3 && build == 7 && revision == 0) 
-        _version = SampVersion::V037;
-    else if (major == 0 && minor == 3 && build == 7 && revision == 2) 
-        _version = SampVersion::V037R3;
-    else if (major == 0 && minor == 3 && build == 7 && revision == 5) 
-        _version = SampVersion::V037R5;
-    else if (major == 0 && minor == 3 && build == 8 && revision == 0) 
-        _version = SampVersion::V03DLR1;
-    else                                                              
-        _version = SampVersion::Unknown;
-
-    LOG_INFO("Detected SA-MP version : {}", GetVersionString());
+    LOG_INFO("Detected SA-MP version : {} (PE signature)", GetVersionString());
     return true;
 }
 
@@ -126,15 +74,21 @@ const char* SampVersionManager::GetVersionString() const
 {
     switch (_version)
     {
-        case SampVersion::V037:    
+        case SampVersion::V037R1:
             return "0.3.7-R1";
-        case SampVersion::V037R3:  
+        case SampVersion::V037R2:
+            return "0.3.7-R2";
+        case SampVersion::V037R3:
+            return "0.3.7-R3";
+        case SampVersion::V037R3_1:
             return "0.3.7-R3-1";
-        case SampVersion::V037R5:  
+        case SampVersion::V037R4:
+            return "0.3.7-R4";
+        case SampVersion::V037R5:
             return "0.3.7-R5-1";
-        case SampVersion::V03DLR1: 
+        case SampVersion::V03DLR1:
             return "0.3.DL-R1";
-        default:                   
+        default:
             return "Unknown";
     }
 }

@@ -3,7 +3,10 @@
 #include "samp/addresses.hpp"
 
 #include "r1/game.hpp"
+#include "r2/game.hpp"
 #include "r3/game.hpp"
+#include "r3_1/game.hpp"
+#include "r4/game.hpp"
 #include "r5/game.hpp"
 #include "dl/game.hpp"
 
@@ -14,11 +17,20 @@ void GameComponent::Initialize()
     auto version = SampAddresses::Instance().Version();
     switch (version) 
     {
-        case SampVersion::V037:
+        case SampVersion::V037R1:
             view_ = std::make_unique<GameView_R1>();
+            break;
+        case SampVersion::V037R2:
+            view_ = std::make_unique<GameView_R2>();
             break;
         case SampVersion::V037R3:
             view_ = std::make_unique<GameView_R3>();
+            break;
+        case SampVersion::V037R3_1:
+            view_ = std::make_unique<GameView_R3_1>();
+            break;
+        case SampVersion::V037R4:
+            view_ = std::make_unique<GameView_R4>();
             break;
         case SampVersion::V037R5:
             view_ = std::make_unique<GameView_R5>();

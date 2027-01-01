@@ -23,13 +23,25 @@ bool ChatHook::Initialize()
 
     switch (addrs.Version())
     {
-        case SampVersion::V037:
+        case SampVersion::V037R1:
             addrOpenChat = reinterpret_cast<void*>(base + 0x657E0);
             addrCloseChat = reinterpret_cast<void*>(base + 0x658E0);
+            break;
+        case SampVersion::V037R2:
+            addrOpenChat = reinterpret_cast<void*>(base + 0x658B0);
+            addrCloseChat = reinterpret_cast<void*>(base + 0x659B0);
             break;
         case SampVersion::V037R3:
             addrOpenChat = reinterpret_cast<void*>(base + 0x68D10);
             addrCloseChat = reinterpret_cast<void*>(base + 0x68E10);
+            break;
+        case SampVersion::V037R3_1:
+            addrOpenChat = reinterpret_cast<void*>(base + 0x68D10);
+            addrCloseChat = reinterpret_cast<void*>(base + 0x68E10);
+            break;
+        case SampVersion::V037R4:
+            addrOpenChat = reinterpret_cast<void*>(base + 0x69440);
+            addrCloseChat = reinterpret_cast<void*>(base + 0x69540);
             break;
         case SampVersion::V037R5:
             addrOpenChat = reinterpret_cast<void*>(base + 0x69480);

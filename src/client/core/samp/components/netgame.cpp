@@ -3,7 +3,10 @@
 #include "samp/addresses.hpp"
 
 #include "r1/netgame.hpp"
+#include "r2/netgame.hpp"
 #include "r3/netgame.hpp"
+#include "r3_1/netgame.hpp"
+#include "r4/netgame.hpp"
 #include "r5/netgame.hpp"
 #include "dl/netgame.hpp"
 
@@ -14,11 +17,20 @@ void NetGameComponent::Initialize()
 	auto version = SampAddresses::Instance().Version();
 	switch (version) 
 	{
-		case SampVersion::V037:
+		case SampVersion::V037R1:
 			view_ = std::make_unique<NetGameView_R1>();
+			break;
+		case SampVersion::V037R2:
+			view_ = std::make_unique<NetGameView_R2>();
 			break;
 		case SampVersion::V037R3:
 			view_ = std::make_unique<NetGameView_R3>();
+			break;
+		case SampVersion::V037R3_1:
+			view_ = std::make_unique<NetGameView_R3_1>();
+			break;
+		case SampVersion::V037R4:
+			view_ = std::make_unique<NetGameView_R4>();
 			break;
 		case SampVersion::V037R5:
 			view_ = std::make_unique<NetGameView_R5>();

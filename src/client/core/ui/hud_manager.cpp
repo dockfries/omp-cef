@@ -62,17 +62,26 @@ void HudManager::SetClassSelectionVisible(bool visible)
 
     switch (version)
     {
-        case SampVersion::V037:    
-            ptr_offset = 0x21A18C; 
+        case SampVersion::V037R1:
+            ptr_offset = 0x21A18C;
             break;
-        case SampVersion::V037R3:  
-            ptr_offset = 0x26E974; 
+        case SampVersion::V037R2:
+            ptr_offset = 0x21A194;
             break;
-        case SampVersion::V037R5:  
-            ptr_offset = 0x26EC2C; 
+        case SampVersion::V037R3:
+            ptr_offset = 0x26E974;
             break;
-        case SampVersion::V03DLR1: 
-            ptr_offset = 0x2ACABC; 
+        case SampVersion::V037R3_1:
+            ptr_offset = 0x26E974;
+            break;
+        case SampVersion::V037R4:
+            ptr_offset = 0x26EAA4;
+            break;
+        case SampVersion::V037R5:
+            ptr_offset = 0x26EC2C;
+            break;
+        case SampVersion::V03DLR1:
+            ptr_offset = 0x2ACABC;
             break;
         default:
             LOG_WARN("[HudManager] Unsupported SA-MP version for class selection visibility toggle.");

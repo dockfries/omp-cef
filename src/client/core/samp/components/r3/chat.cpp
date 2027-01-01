@@ -2,9 +2,9 @@
 
 #include <cstring>
 
-sampapi::v037r3::CChat* ChatView_R3::GetChat() const
+sampapi::v037r3_0::CChat* ChatView_R3::GetChat() const
 {
-    return sampapi::v037r3::RefChat();
+    return sampapi::v037r3_0::RefChat();
 }
 
 void ChatView_R3::Clear()
@@ -13,7 +13,7 @@ void ChatView_R3::Clear()
     if (!chat)
         return;
 
-    for (int i = 0; i < sampapi::v037r3::CChat::MAX_MESSAGES; ++i)
+    for (int i = 0; i < sampapi::v037r3_0::CChat::MAX_MESSAGES; ++i)
     {
         std::memset(&chat->m_entry[i], 0, sizeof(chat->m_entry[i]));
     }

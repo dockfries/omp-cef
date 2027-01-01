@@ -1,35 +1,35 @@
 #pragma once
 
 #include "samp/pools/game_pool.hpp"
-#include <sampapi/0.3.7-R3-1/CNetGame.h>
-#include <sampapi/0.3.7-R3-1/CObject.h>
-#include <sampapi/0.3.7-R3-1/CObjectPool.h>
+#include <sampapi/0.3.7-R3/CNetGame.h>
+#include <sampapi/0.3.7-R3/CObject.h>
+#include <sampapi/0.3.7-R3/CObjectPool.h>
 
-class SampObject_R3 : public ISampObject 
+class SampObject_R3 : public ISampObject
 {
 public:
-    SampObject_R3(sampapi::v037r3::CObject* obj) : m_sampObject(obj) {}
+    SampObject_R3(sampapi::v037r3_0::CObject* obj) : m_sampObject(obj) {}
 
-    CEntity* GetGameEntity() const override 
+    CEntity* GetGameEntity() const override
     {
         return m_sampObject ? reinterpret_cast<CEntity*>(m_sampObject->m_pGameEntity) : nullptr;
     }
 private:
-    sampapi::v037r3::CObject* m_sampObject;
+    sampapi::v037r3_0::CObject* m_sampObject;
 };
 
-class ObjectPool_R3 : public IObjectPool 
+class ObjectPool_R3 : public IObjectPool
 {
 public:
     ObjectPool_R3() = default;
 
-    std::unique_ptr<ISampObject> Get(int objectId) override 
+    std::unique_ptr<ISampObject> Get(int objectId) override
     {
-        auto* netGame = sampapi::v037r3::RefNetGame();
+        auto* netGame = sampapi::v037r3_0::RefNetGame();
         if (!netGame || !netGame->m_pPools || !netGame->m_pPools->m_pObject)
             return nullptr;
 
-        sampapi::v037r3::CObject* sampObject = netGame->m_pPools->m_pObject->Get(objectId);
+        sampapi::v037r3_0::CObject* sampObject = netGame->m_pPools->m_pObject->Get(objectId);
         if (!sampObject)
             return nullptr;
 

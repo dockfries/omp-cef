@@ -1,21 +1,21 @@
 #include "netgame.hpp"
 
-sampapi::v037r3::CNetGame* NetGameView_R3::GetNetGame() const
+sampapi::v037r3_0::CNetGame* NetGameView_R3::GetNetGame() const
 {
-    return sampapi::v037r3::RefNetGame();
+    return sampapi::v037r3_0::RefNetGame();
 }
 
-IObjectPool* NetGameView_R3::GetObjectPool() 
+IObjectPool* NetGameView_R3::GetObjectPool()
 {
     return &object_pool_wrapper_;
 }
 
-IVehiclePool* NetGameView_R3::GetVehiclePool() 
+IVehiclePool* NetGameView_R3::GetVehiclePool()
 {
     return &vehicle_pool_wrapper_;
 }
 
-std::string NetGameView_R3::GetIp() const 
+std::string NetGameView_R3::GetIp() const
 {
     if (const auto* netGame = GetNetGame()) {
         return std::string{ netGame->m_szHostAddress };
@@ -24,7 +24,7 @@ std::string NetGameView_R3::GetIp() const
     return "";
 }
 
-int NetGameView_R3::GetPort() const 
+int NetGameView_R3::GetPort() const
 {
     if (const auto* netGame = GetNetGame()) {
         return netGame->m_nPort;
@@ -41,17 +41,17 @@ SampGameState NetGameView_R3::GetGameState() const
 
     switch (static_cast<RawMode>(netGame->GetState()))
     {
-        case RawMode::WaitConnect: 
+        case RawMode::WaitConnect:
             return SampGameState::WaitConnect;
-        case RawMode::Connecting:  
+        case RawMode::Connecting:
             return SampGameState::Connecting;
-        case RawMode::Connected:   
+        case RawMode::Connected:
             return SampGameState::Connected;
-        case RawMode::WaitJoin:    
+        case RawMode::WaitJoin:
             return SampGameState::WaitJoin;
-        case RawMode::Restarting:  
+        case RawMode::Restarting:
             return SampGameState::Restarting;
-        default:                   
+        default:
             return SampGameState::Unknown;
     }
 }
@@ -76,7 +76,7 @@ std::string NetGameView_R3::GetLocalPlayerName() const
     return "";
 }
 
-CEntity* NetGameView_R3::GetEntityFromObjectId(int objectId) 
+CEntity* NetGameView_R3::GetEntityFromObjectId(int objectId)
 {
     auto pool = GetObjectPool();
     if (!pool)

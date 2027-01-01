@@ -1,4 +1,14 @@
 
+## [1.4.3](https://github.com/aurora-mp/omp-cef/compare/v1.4.2..v1.4.3) (2026-12-01)
+
+### 🧹 Chore
+
+- Bump the version to 1.4.3 - ([75ab4ea](https://github.com/aurora-mp/omp-cef/commit/75ab4eadeecce47d1bb856997e0b3649e7fbd800))
+- Reapply the fork's local changes on top of upstream main - ([127c846](https://github.com/aurora-mp/omp-cef/commit/127c846b23c2cf3fc618bc9b2ca024805f7faebd))
+
+
+
+
 ## [1.4.2](https://github.com/aurora-mp/omp-cef/compare/v1.4.1..v1.4.2) (2026-11-24)
 
 ### 🧹 Chore

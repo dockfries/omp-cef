@@ -4,7 +4,10 @@
 #include "samp/addresses.hpp"
 
 #include "r1/chat.hpp"
+#include "r2/chat.hpp"
 #include "r3/chat.hpp"
+#include "r3_1/chat.hpp"
+#include "r4/chat.hpp"
 #include "r5/chat.hpp"
 #include "dl/chat.hpp"
 
@@ -15,11 +18,20 @@ void ChatComponent::Initialize()
     auto version = SampAddresses::Instance().Version();
     switch (version)
     {
-        case SampVersion::V037:
+        case SampVersion::V037R1:
             view_ = std::make_unique<ChatView_R1>();
+            break;
+        case SampVersion::V037R2:
+            view_ = std::make_unique<ChatView_R2>();
             break;
         case SampVersion::V037R3:
             view_ = std::make_unique<ChatView_R3>();
+            break;
+        case SampVersion::V037R3_1:
+            view_ = std::make_unique<ChatView_R3_1>();
+            break;
+        case SampVersion::V037R4:
+            view_ = std::make_unique<ChatView_R4>();
             break;
         case SampVersion::V037R5:
             view_ = std::make_unique<ChatView_R5>();

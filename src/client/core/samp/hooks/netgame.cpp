@@ -15,11 +15,20 @@ bool NetGameHook::Initialize()
 
     switch (addrs.Version())
     {
-        case SampVersion::V037:
+        case SampVersion::V037R1:
             addrProcessGameStuff = reinterpret_cast<void*>(base + 0x8680);
+            break;
+        case SampVersion::V037R2:
+            addrProcessGameStuff = reinterpret_cast<void*>(base + 0x8690);
             break;
         case SampVersion::V037R3:
             addrProcessGameStuff = reinterpret_cast<void*>(base + 0x87B0);
+            break;
+        case SampVersion::V037R3_1:
+            addrProcessGameStuff = reinterpret_cast<void*>(base + 0x87B0);
+            break;
+        case SampVersion::V037R4:
+            addrProcessGameStuff = reinterpret_cast<void*>(base + 0x8B10);
             break;
         case SampVersion::V037R5:
             addrProcessGameStuff = reinterpret_cast<void*>(base + 0x8B20);

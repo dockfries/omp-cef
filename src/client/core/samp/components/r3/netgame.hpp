@@ -5,10 +5,10 @@
 #include "samp/pools/r3/object.hpp"
 #include "samp/pools/r3/vehicle.hpp"
 
-#include <sampapi/0.3.7-R3-1/CNetGame.h>
-#include <sampapi/0.3.7-R3-1/CVehiclePool.h>
+#include <sampapi/0.3.7-R3/CNetGame.h>
+#include <sampapi/0.3.7-R3/CVehiclePool.h>
 
-class NetGameView_R3 : public INetGameView 
+class NetGameView_R3 : public INetGameView
 {
 public:
     NetGameView_R3() = default;
@@ -28,7 +28,7 @@ public:
     CEntity* GetEntityFromObjectId(int objectId) override;
 
 private:
-    sampapi::v037r3::CNetGame* GetNetGame() const;
+    sampapi::v037r3_0::CNetGame* GetNetGame() const;
 
     ObjectPool_R3 object_pool_wrapper_;
     VehiclePool_R3 vehicle_pool_wrapper_;
