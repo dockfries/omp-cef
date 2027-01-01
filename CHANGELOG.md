@@ -1,4 +1,9 @@
 
+## [1.4.3](https://github.com/aurora-mp/omp-cef/compare/v1.4.3..v1.4.3) (2027-01-01)
+
+
+
+
 ## [1.4.3](https://github.com/aurora-mp/omp-cef/compare/v1.4.2..v1.4.3) (2026-12-01)
 
 ### 🧹 Chore
